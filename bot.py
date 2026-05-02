@@ -217,8 +217,8 @@ async def tick(body: TickBody):
         if sup_key and sup_key in fired_suppressions:
             continue
 
-        merchant_id = trg.get("merchant_id")
-        customer_id = trg.get("customer_id")
+        merchant_id = trg.get("merchant_id") or trg.get("payload", {}).get("merchant_id")
+        customer_id = trg.get("customer_id") or trg.get("payload", {}).get("customer_id")
         merchant = _get("merchant", merchant_id) if merchant_id else None
         if not merchant:
             continue
@@ -249,7 +249,7 @@ async def tick(body: TickBody):
             "customer_id": customer_id,
             "send_as": composed["send_as"],
             "trigger_id": trg_id,
-            "template_name": f"vera_{trg.get('kind','generic')}_v1",
+            "template_name": f"vera_{trg.get('kind', trg.get('payload',{}).get('kind','generic'))}_v1",
             "template_params": [merchant.get("identity", {}).get("name", ""), trg.get("kind", ""), ""],
             "body": composed["body"],
             "cta": composed["cta"],
