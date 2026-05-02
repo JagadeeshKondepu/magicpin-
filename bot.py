@@ -199,6 +199,11 @@ async def push_context(body: CtxBody):
     }
 
 
+@app.get("/v1/debug")
+async def debug():
+    return {k: v["version"] for k, v in contexts.items()}
+
+
 @app.post("/v1/tick")
 async def tick(body: TickBody):
     actions = []
